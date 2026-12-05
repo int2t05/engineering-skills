@@ -163,23 +163,12 @@ theme: {
 }
 ```
 
-### W3C Design Tokens spec
+### Interchange
 
-For cross-tool token exchange (Figma ↔ code, Style Dictionary), use the W3C Design
-Tokens Format Module. Tokens are JSON with `$value` and `$type`:
-
-```json
-{ "color-accent-primary": { "$value": "{color.blue.500}", "$type": "color" } }
-```
-
-Use Style Dictionary to transform W3C tokens into platform-specific output (CSS, Tailwind,
-Swift, Kotlin).
+For exchanging tokens across design and code tools, use the supported version of the [Design Tokens Format Module](https://www.designtokens.org/tr/2025.10/format/), a Design Tokens Community Group report. Check the exporter and importer for type, alias and theme support before choosing the format. Keep the project’s canonical token source and test generated output in the consuming platform.
 
 ## Verify
 
-- Three tiers present (global → semantic → component), no tier skipped.
-- No hardcoded hex/px in component code — everything is a token.
-- Spacing is a multiple of 4 (the 4px grid).
-- Z-index uses the documented scale, no ad-hoc `z-[9999]`.
-- Dark mode overrides semantic tokens, not component code.
-- Token names follow the `<category>-<property>-<scale>` convention.
+- Recurring roles reuse existing semantic tokens. Introduce component aliases where a stable component contract needs them.
+- Themes and states resolve correctly in matching renders. Check applicable foreground/background pairs and confirm that aliases resolve in generated output.
+- Spacing and other scales follow the project’s existing system. Record justified exceptions.

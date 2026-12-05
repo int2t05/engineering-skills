@@ -28,8 +28,8 @@ description: Generate brand, website or mobile design images from a visual brief
 ## References
 
 - [engineering-principles.md](../../../references/engineering-principles.md) — shared decision boundaries, scope and verification.
-- [design-principles.md](../../../references/design-principles.md) — design discipline (CRAP, hierarchy before decoration, design every state, accessibility non-optional, consistency from systems)
+- [Shared design principles](../../../references/design-principles.md)
 - [product-icon.md](../../../references/product-icon.md) — product-icon execution criterion (mature brand references, restrained geometry and small-size checks)
 - [references/brand-mode.md](references/brand-mode.md) — brand identity board workflow (strategy, visual modes, logo concepting, board composition)
-- [references/web-mode.md](references/web-mode.md) — web section image workflow (section count, hero scale, 9-axis variation engine)
+- [Web references](references/web-mode.md) — deliverable scope, composition and visual checks
 - [references/mobile-mode.md](references/mobile-mode.md) — mobile screen flow workflow (platform mode, design bible, phone mockup, safe areas)

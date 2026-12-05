@@ -13,13 +13,13 @@ description: Implement an interface faithfully from supplied or approved images.
 
 ## Steps
 
-1. Inspect references and target dimensions; separate visible layout from unspecified behavior. Generate images only within the agreed workflow.
+1. Inspect the approved image or exact design frame and target dimensions. When an authorized design connector is available, retrieve its screenshot, component and token context. Record which behavior needs implementation evidence.
 
 2. Extract layout, type, colors, spacing and assets; ask about consequential ambiguity rather than inferring interaction from pixels.
 
 3. Implement semantic controls and reusable components in the actual framework, including required responsive and interaction states.
 
-4. Run screenshots at matching dimensions, compare and correct material differences; test core interactions and report fidelity limits.
+4. Capture the running interface at matching dimensions and compare it with the reference. Correct material differences, exercise the core flow and record any unsupported fidelity claims.
 
 ## Verify
 
@@ -28,5 +28,5 @@ description: Implement an interface faithfully from supplied or approved images.
 ## References
 
 - [engineering-principles.md](../../../references/engineering-principles.md) — shared decision boundaries, scope and verification.
-- [design-principles.md](../../../references/design-principles.md) — design discipline (CRAP, hierarchy before decoration, design every state, accessibility non-optional)
-- [visual-direction.md](../../../skills/03-design/frontend-design/references/visual-direction.md) — shared web variation engine (9 axes, hero scale, composition anchors, anti-slop)
+- [Shared design principles](../../../references/design-principles.md)
+- [Visual direction](../../../skills/03-design/frontend-design/references/visual-direction.md) — describing composition and continuity in the approved reference

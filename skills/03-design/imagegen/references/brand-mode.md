@@ -5,9 +5,7 @@ feel like they came from a serious identity studio — not generic logos, not ra
 messy AI moodboards. Every board is a visual argument for why the brand exists: one strong brand
 idea, presented as a complete identity system.
 
-The shared anti-slop ban list (banned brands, filler verbs, gradients, glassmorphism, blobs, fake
-KPIs) is canonical for all modes — load [../../../../skills/03-design/frontend-design/references/anti-tells.md](../../../../skills/03-design/frontend-design/references/anti-tells.md) and apply it. The brand-mode
-Verify checklist below is a brand-specific subset, not a replacement for the full catalog.
+Use the [visual review](../../../../skills/03-design/frontend-design/references/anti-tells.md) when the brand appears in an interface.
 
 For the **app icon** panel — the product mark, not a UI glyph — load
 [product-icon.md](../../../../references/product-icon.md): study relevant mature brand references and test recognition at small sizes.

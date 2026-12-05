@@ -2,7 +2,7 @@
 
 Motion is a design system, not decoration. This reference defines the token scale,
 easing catalog, choreography patterns, and the canonical scroll-animation skeletons.
-Load when `MOTION_INTENSITY > 3` or when building any scroll-driven, pinned, or
+Load when designing state transitions, scroll-driven, pinned, or
 staggered animation.
 
 ## Contents
@@ -14,7 +14,7 @@ staggered animation.
 - [Choreography patterns](#choreography-patterns)
 - [Scroll-driven animation skeletons](#scroll-driven-animation-skeletons)
 - [Forbidden animation patterns](#forbidden-animation-patterns)
-- [Reduced motion (mandatory)](#reduced-motion-mandatory)
+- [Reduced motion](#reduced-motion)
 - [Performance guardrails](#performance-guardrails)
 - [Verify](#verify)
 
@@ -135,14 +135,12 @@ Elements fade/slide in as they enter the viewport, one by one. No pinning.
 - **No two horizontal marquees** on the same page.
 - **No infinite-loop micro-animations everywhere** — reserve motion for meaning.
 
-## Reduced motion (mandatory)
+## Reduced motion
 
-Everything with `MOTION_INTENSITY > 3` must be wrapped in a reduced-motion check:
+Provide an alternative to nonessential motion triggered by interaction and honor the platform’s reduced-motion preference:
 
 - Use `useReducedMotion()` (Motion) or `@media (prefers-reduced-motion: reduce)`.
-- Reduced motion does NOT mean zero motion — it means: no parallax, no scroll-pinned
-  sequences, no auto-playing carousels. Quick transitions (opacity, small shifts) are
-  fine and often preferred over instant snaps.
+- Remove or replace effects such as parallax and large spatial transitions when they are unnecessary to finish the task. Preserve state and progress feedback.
 - Test with reduced motion ON before delivering.
 
 ## Performance guardrails

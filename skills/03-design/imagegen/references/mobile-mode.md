@@ -85,13 +85,7 @@ framing are not.
 reduce content, enlarge the text, or split into another screen. Readable beats clever, dense, or
 decorative small type.
 
-**Anti-AI-tells** (ban unless explicitly requested): the shared ban list (banned brands, filler
-verbs, purple-blue gradients, glassmorphism, blobs) lives in
-[../../../../skills/03-design/frontend-design/references/anti-tells.md](../../../../skills/03-design/frontend-design/references/anti-tells.md) —
-load and apply it. Mobile-mode-specific tells to also ban:
-- Layout: fake chart dashboard spam, repeated stat cards, a homepage of 12 widgets fighting for attention, cloned screens, phone-shaped websites.
-- UI clutter: too many pills/badges/tiny labels, fake system markers, meaningless avatar rows, decorative toggles.
-- Icons: generic developer-tool icon packs and bland library-default line icons — prefer a clean custom-feeling icon system with consistent stroke or filled logic.
+Use the [visual review](../../../../skills/03-design/frontend-design/references/anti-tells.md). Inspect the main task, readable text, believable states and navigation appropriate to the target platform.
 
 **Regenerate weak screens**: if a screen has tiny text, unclear spacing, fake navigation, website-like
 layout, clutter, inconsistent framing, or lost consistency — regenerate it. Do not settle for the

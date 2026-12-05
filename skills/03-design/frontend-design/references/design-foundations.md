@@ -201,7 +201,7 @@ Research the target market's associations before locking the palette.
 ### The gray-test
 Desaturate the screenshot (view in grayscale). If the hierarchy is still clear, the palette is working — contrast and luminance carry the structure. If it turns to mush, you relied on hue alone, which fails for color-blind users and weakens the design.
 
-The gray-test is the fastest color-blindness check: if it passes in grayscale, it passes for most color-vision deficiencies. Pair with a WCAG contrast-ratio check (4.5:1 / 3:1) for the full a11y picture.
+Grayscale can expose distinctions that rely only on hue. Check meaningful color cues and measure the rendered foreground/background contrast using the [contrast criteria](palettes.md#contrast-rules-wcag-22-aa).
 
 ### Color temperature
 

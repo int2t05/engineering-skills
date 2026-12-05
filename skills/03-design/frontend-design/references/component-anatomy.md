@@ -136,7 +136,7 @@ Every interactive component has an accessibility contract:
 | Focus | `:focus-visible` | Visible focus ring (never `outline: none` without replacement) |
 
 A component is not done until its accessibility contract is documented and verified.
-See `ux-guidelines.md` Category 1 for the full a11y rule set.
+See [UX interaction review](ux-guidelines.md) for semantic, focus and keyboard checks.
 
 ## Anti-patterns
 

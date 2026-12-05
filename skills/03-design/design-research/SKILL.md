@@ -15,9 +15,9 @@ description: Retrieve and analyze real visual references for a design decision. 
 
 1. Define audience, category and the specific interface or brand question.
 
-2. Search accessible product pages and public galleries; verify availability and report blocked sources.
+2. Start with existing comparable products, live component examples and official design systems. Use galleries for discovery and verify the exact page, state or flow you retrieved.
 
-3. Inspect visuals where available; separate visual observation from text-only descriptions and record source evidence.
+3. Inspect the live UI or available images. Record provenance, state and evidence type. Attribute interaction claims to a live exercise or explicit documentation.
 
 4. Curate a purposeful set with what to borrow, avoid and why; do not enforce gallery quotas.
 
@@ -30,8 +30,7 @@ description: Retrieve and analyze real visual references for a design decision. 
 ## References
 
 - [engineering-principles.md](../../../references/engineering-principles.md) — shared decision boundaries, scope and verification.
-- [design-principles.md](../../../references/design-principles.md) — design discipline (CRAP, hierarchy before decoration, consistency from systems)
-- [human-audit.md](../../../references/human-audit.md) — document consent, readability and human review.
-- [references/sources.md](references/sources.md) — 5 free public sources (coverage, category URL patterns, WebFetch feasibility) + routing matrix + capability boundary (iOS per-screen, markdown-not-pixels)
-- [references/query-patterns.md](references/query-patterns.md) — brief → category URL path + search term, with per-goal example queries (fintech landing, SaaS hero, onboarding flow, error/empty states)
-- [references/analysis-framework.md](references/analysis-framework.md) — extraction axes (layout/grid/spacing/type/density/accent, text-descriptive) + 8 analysis lenses + 3 output frameworks (Reference Board / Competitive Comparison / Decision Log)
+- [Shared design principles](../../../references/design-principles.md)
+- [Sources](references/sources.md) — published design systems, product examples and gallery access limits
+- [Query patterns](references/query-patterns.md) — searches grounded in a specific task and state
+- [Analysis framework](references/analysis-framework.md) — extraction lenses and ways to synthesize references

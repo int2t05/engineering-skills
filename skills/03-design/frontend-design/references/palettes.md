@@ -7,7 +7,7 @@ dark-mode rules, and palette selection by product type.
 
 - [The color formula](#the-color-formula)
 - [Semantic tokens](#semantic-tokens)
-- [Contrast rules (WCAG 2.1 AA)](#contrast-rules-wcag-21-aa)
+- [Contrast rules (WCAG 2.2 AA)](#contrast-rules-wcag-22-aa)
 - [Dark mode](#dark-mode)
 - [Palette selection by product type](#palette-selection-by-product-type)
 - [Common pitfalls (AI aesthetic)](#common-pitfalls-ai-aesthetic)
@@ -48,21 +48,15 @@ Define semantic color tokens — never use raw hex in components:
 
 Map tokens per theme. Components reference tokens, never hex.
 
-## Contrast rules (WCAG 2.1 AA)
+## Contrast rules (WCAG 2.2 AA)
 
-| Element | Ratio | Standard |
-|---------|-------|----------|
-| Normal body text (<18pt) | 4.5:1 minimum | WCAG AA |
-| Large text (≥18pt / 14pt bold) | 3:1 minimum | WCAG AA |
-| UI components / graphical objects | 3:1 minimum | WCAG 2.1 |
-| Non-text contrast (borders, icons) | 3:1 minimum | WCAG 2.1 |
-| Data lines/bars vs background | 3:1 minimum | Charts |
-| Data text labels | 4.5:1 minimum | Charts |
+| Element | Minimum | Criterion |
+|---|---|---|
+| Normal text | 4.5:1 | [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum) |
+| Large text (at least 18 pt regular or 14 pt bold) | 3:1 | [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum) |
+| Visual information needed to identify active controls, their states, or meaningful graphics | 3:1 against adjacent colors, subject to exceptions | [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast) |
 
-- **Don't rely on color alone** — pair every color-coded state with an icon, text, or pattern.
-  Error red must include an icon/text; success green must include a checkmark.
-- **Functional color** (error red, success green) must include icon/text; avoid color-only meaning.
-- **Verify pairs** with a contrast checker — don't assume.
+Check rendered colors and adjacent backgrounds across relevant states, including opacity and images. Convey meaningful differences through text, shape or another cue as well as color.
 
 ## Dark mode
 
@@ -70,7 +64,7 @@ Design light and dark variants together, not as an afterthought.
 
 - **Don't invert** — dark mode uses desaturated lighter tonal variants, not raw color inversion.
 - **Surfaces**: elevation via lighter dark layers (slate-800 over slate-900), not drop shadows.
-- **Text**: primary text ≥4.5:1, secondary text ≥3:1 on dark surfaces.
+- **Text**: apply the same contrast criteria in dark mode. Secondary text follows the normal- or large-text criterion as applicable.
 - **Accents**: desaturate and lighten accent colors for dark mode (indigo-600 → indigo-400).
 - **Borders/dividers**: must be visible in dark mode, not just light — define per theme.
 - **State parity**: pressed/focused/disabled states must be equally distinguishable in both themes.

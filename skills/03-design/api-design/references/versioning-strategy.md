@@ -50,23 +50,14 @@ real debugging pain (which version is this request using? you can't tell from th
 
 Don't just announce deprecation in docs — signal it in the response so clients see it programmatically.
 
-### Deprecation header (informal but widely used)
-```
-Deprecation: true
-Deprecation: Sun, 30 Jun 2025 00:00:00 GMT
-```
-Tells the client: this endpoint/version is deprecated. Date form (RFC 8594) gives the sunset date.
+### Deprecation and Sunset
 
-### Sunset header (RFC 8594 — the standard)
-```
-Sunset: Sat, 31 Dec 2025 23:59:59 GMT
-```
-Tells the client: this resource will be unavailable after this date. The standard mechanism; pair
-with a `Link` header pointing to the replacement:
+[RFC 9745](https://www.rfc-editor.org/rfc/rfc9745.html) defines `Deprecation` as a Structured Field date (`@` followed by Unix seconds). [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594.html) defines `Sunset` as an HTTP date. Deprecation advises clients to migrate. Sunset communicates when the resource is expected to become unavailable and must be on or after the deprecation date when both are sent.
 
-```
-Sunset: Sat, 31 Dec 2025 23:59:59 GMT
-Link: </v2/users>; rel="successor-version"
+```http
+Deprecation: @1893456000
+Sunset: Sun, 30 Jun 2030 00:00:00 GMT
+Link: </docs/users-migration>; rel="deprecation"
 ```
 
 ### Deprecation lifecycle

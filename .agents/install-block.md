@@ -79,6 +79,10 @@ Use the same installer with the host's documented discovery directory. Plain SKI
 Directly copying one source skill omits shared resources. Use the installer for standalone folders or retain the complete repository layout.
 Avoid installing the same skill through multiple routes in one host; duplicate names can appear independently.
 
+## Optional MCP tools
+
+Use the host’s configured tools or built-in alternatives. The plugin manifests ship skills without servers. See [context sources](../skills/04-develop/context-engineering/references/context-strategies.md#context-sources) for provider setup links, scope and verification, including Figma, GitHub, Context7, Playwright and Chrome DevTools.
+
 ## Verify
 
 ```bash

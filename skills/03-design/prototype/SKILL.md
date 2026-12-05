@@ -30,7 +30,7 @@ description: Build a bounded disposable experiment to resolve a specific uncerta
 ## References
 
 - [engineering-principles.md](../../../references/engineering-principles.md) — shared decision boundaries, scope and verification.
-- [design-principles.md](../../../references/design-principles.md) — design discipline (hierarchy before decoration, design every state, recognize rather than recall).
+- [Shared design principles](../../../references/design-principles.md)
 - [human-audit.md](../../../references/human-audit.md) — document consent, readability and human review.
 - [references/logic.md](references/logic.md) — single-shareable-HTML logic prototype: pure module, free-play + guided walkthroughs
 - [references/ui.md](references/ui.md) — toggleable UI variants: sub-shape A (existing page) vs B (throwaway route), floating switcher

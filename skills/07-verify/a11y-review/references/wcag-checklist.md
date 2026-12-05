@@ -1,10 +1,6 @@
 # WCAG 2.2 AA Checklist — Mapped to axe-core + Manual Checks
 
-The high-value subset of WCAG 2.2 AA criteria for an a11y review. WCAG 2.2 AA has ~50
-success criteria; this checklist covers the ones most often violated and most impactful.
-Criteria not listed here (e.g. 2.4.2 Page Titled, 2.4.6 Headings and Labels, 3.1.1/3.1.2
-Language, 1.4.5 Images of Text, 2.3.1 Three Flashes, 2.4.4 Link Purpose) still apply —
-verify them separately, or use a full WCAG 2.2 AA checklist for complete audits.
+Use this sampling checklist with the full [WCAG 2.2 Recommendation](https://www.w3.org/TR/WCAG22/) for conformance work. Automated tools cover a subset of applicable conditions. Verify manual and uncertain cases on the real interface.
 
 ## Perceivable
 
@@ -15,7 +11,8 @@ verify them separately, or use a full WCAG 2.2 AA checklist for complete audits.
 | 1.3.2 Meaningful sequence | DOM order matches visual reading order (flex/grid reorder can break this) | manual |
 | 1.4.1 Use of color | Information/action not conveyed by color alone (errors have text/icon, not just red) | manual |
 | 1.4.3 Contrast (minimum) | Text contrast ≥ 4.5:1 (large text ≥ 3:1) against its background | auto |
-| 1.4.11 Non-text contrast | UI component boundaries and state indicators ≥ 3:1 contrast | auto |
+| 1.4.10 Reflow | Test the criterion’s 320 CSS pixel equivalent width or 256 CSS pixel equivalent height where applicable, with exceptions for inherently two-dimensional content | manual |
+| 1.4.11 Non-text contrast | Measure visual information needed to identify active controls, states and meaningful graphics against adjacent colors, with applicable exceptions | auto + manual |
 | 1.4.13 Content on hover/focus | Hover/focus content is dismissible, hoverable, persistent | manual |
 
 ## Operable
@@ -28,7 +25,8 @@ verify them separately, or use a full WCAG 2.2 AA checklist for complete audits.
 | 2.4.3 Focus order | Tab order follows the logical reading/interaction order | manual |
 | 2.4.7 Focus visible | Every focusable element has a visible focus indicator | manual |
 | 2.5.3 Label in name | The accessible name contains the visible label text (buttons/links) | auto |
-| 2.4.11 Focus not obscured (2.2 new) | Focused element isn't fully hidden by sticky headers/overlays | manual |
+| 2.4.11 Focus not obscured (minimum) | Confirm the focused component is at least partially visible when author-created content overlaps it | manual |
+| 2.5.8 Target size (minimum) | Check the 24 × 24 CSS pixel minimum or an applicable exception such as adequate spacing or an equivalent target | auto + manual |
 
 ## Understandable
 
@@ -45,7 +43,7 @@ verify them separately, or use a full WCAG 2.2 AA checklist for complete audits.
 | Criterion | What to check | axe? |
 |---|---|---|
 | 4.1.2 Name, role, value | Custom widgets have correct ARIA `role`, `name`, `state`; native elements use native semantics | auto |
-| 4.1.3 Status messages | `aria-live` (polite/assertive) on dynamic updates, errors, success — so AT announces them | manual |
+| 4.1.3 Status messages | Confirm status messages are exposed through roles or properties so assistive technology can announce them without moving focus | manual |
 
 ## axe-core rule tags
 

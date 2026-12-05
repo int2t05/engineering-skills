@@ -15,7 +15,7 @@ description: Define a consumer-facing API contract with consistent behavior. Tri
 
 1. Identify consumers, protocol, operations and trust boundaries; follow project contract tooling.
 
-2. Specify requests, responses, authentication, authorization, validation and errors; distinguish malformed input from semantic invalidity.
+2. Specify requests, responses, authentication, authorization, validation and errors. For HTTP, verify method and status semantics against [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). Use the project’s supported [OpenAPI](https://spec.openapis.org/oas/latest.html) version and error format, including [Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) where adopted.
 
 3. Define pagination, concurrency, idempotency and evolution only where needed; include normal and failure examples.
 
@@ -31,5 +31,5 @@ description: Define a consumer-facing API contract with consistent behavior. Tri
 
 - [engineering-principles.md](../../../references/engineering-principles.md) — shared decision boundaries, scope and verification.
 - [human-audit.md](../../../references/human-audit.md) — document consent, readability and human review.
-- [references/versioning-strategy.md](references/versioning-strategy.md) — when breaking change is unavoidable: URI/header versioning, sunset/deprecation headers (RFC 8594), dual-version coexistence, sunset timeline
+- [references/versioning-strategy.md](references/versioning-strategy.md) — when breaking change is unavoidable: URI/header versioning, Deprecation and Sunset response headers, dual-version coexistence, sunset timeline
 - [references/openapi-lifecycle.md](references/openapi-lifecycle.md) — design-first vs code-first, Spectral/Redocly linting, openapi-generator SDK generation, spec versioning, CI pipeline

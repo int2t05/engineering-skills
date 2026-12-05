@@ -107,18 +107,20 @@ Load only the relevant section when working on a specific area.
 (Cursor), `.windsurfrules` (Windsurf), `.github/copilot-instructions.md`
 (GitHub Copilot), `AGENTS.md` (OpenAI Codex).
 
-## Context Sources (examples, not requirements)
+## Context Sources
 
-Any tool that provides these capabilities works — the method matters more than
-the specific server. Use what is installed in your environment.
+Use the client’s existing tools first. The skill pack supplies guidance and works with or without MCP servers.
 
-| Capability | What it provides | Example tools |
-|-----------|-----------------|---------------|
-| **Library docs** | Auto-fetches relevant documentation for libraries | Context7, or any docs-fetching tool |
-| **Browser state** | Live browser state, DOM, console, network | Chrome DevTools MCP, or any browser-inspection tool |
-| **Database** | Direct database schema and query results | PostgreSQL MCP, or any DB client |
-| **Filesystem** | Project file access and search | Built-in file tools, Filesystem MCP |
-| **Git host** | Issue, PR, and repository context | GitHub MCP, `gh` CLI |
+| Need | Optional MCP route | Fallback and evidence |
+|---|---|---|
+| Repository and issue context | [GitHub MCP](https://github.com/github/github-mcp-server), with read-only tools where suitable | Local Git or `gh`. Record repository, branch/commit and paths. |
+| Versioned library docs | [Context7](https://github.com/upstash/context7) | Official docs and tagged source. Check the installed package’s version. |
+| Authorized design file | [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) | Exact frame export and project tokens. Record the frame and whether you received actual pixels, token data or both. |
+| Browser interaction and screenshots | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Client browser or project Playwright suite. Record viewport, route, state and observed action. |
+| Browser runtime diagnostics | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Browser DevTools or local trace. Capture only the evidence needed from an approved browser target. |
+| Database schema | An existing approved schema tool with read-only access | Migrations, schema exports or an approved read-only client. |
+
+Follow the chosen provider’s current client setup, transport and authentication instructions. Verify the client exposes the intended tools and make a scoped read call before relying on them. Availability, authentication and successful retrieval are separate observations. Keep credentials in client-managed configuration and send only the context needed for the task.
 
 ## Anti-Patterns
 

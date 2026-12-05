@@ -36,5 +36,5 @@ description: Investigate a question using verifiable sources and comparable crit
 - [references/general-mode.md](references/general-mode.md) — question framing, primary sources and bounded synthesis.
 - [references/market-mode.md](references/market-mode.md) — problem, alternatives, sizing and distribution evidence with selection-bias limits.
 - [references/tech-selection-mode.md](references/tech-selection-mode.md) — actual constraints, implementation evidence and comparable selection criteria.
-- [references/web-tool-fallback.md](references/web-tool-fallback.md) — when a fetch tool is blocked or quota-exhausted: tiered fallback by quota dependency (GitHub → indexed docs → scrape → discovery), orthogonal to page-level retries.
+- [Source access and fallback](references/web-tool-fallback.md) — capability-based selection, provider limits and alternative evidence paths.
 - [references/pressure-scenarios.md](references/pressure-scenarios.md) — behavioral scenarios for certainty, access gaps, popularity and report bloat.

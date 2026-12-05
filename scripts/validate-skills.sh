@@ -134,9 +134,7 @@ for e in extra_in_manifest: errs.append(f"in manifest but no SKILL.md on disk: {
 for e in errs: print("FAIL: " + e)
 sys.exit(1 if errs else 0)
 PYEOF
-)
-    rc=$?
-    [ $rc -eq 0 ] || { echo "$sync_errors"; errors=$((errors+1)); }
+) || { printf '%s\n' "$sync_errors"; errors=$((errors+1)); }
   else
     echo "WARN: python not found — skipping plugin.json sync check"
   fi
@@ -251,9 +249,7 @@ for e in errs:
     print("FAIL: " + e)
 sys.exit(1 if errs else 0)
 PYEOF
-)
-  rc=$?
-  [ $rc -eq 0 ] || { echo "$out_errors"; errors=$((errors+1)); }
+) || { printf '%s\n' "$out_errors"; errors=$((errors+1)); }
 fi
 
 # --- Reference ToC + SKILL.md length checks (WARN, non-blocking) ---

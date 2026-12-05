@@ -21,8 +21,7 @@ time.
   it; a delicate serif display needs a quiet body font.
 - **Contrast, not clash** — pair fonts that differ enough to create hierarchy (serif display +
   sans body, or vice versa) but share an underlying tone.
-- **Avoid generic fonts** — Arial, Inter, Roboto, system-ui as defaults signal "AI slop." Reach for
-  distinctive, characterful choices.
+- Choose fonts that support the content, brand and supported languages. Test representative characters, labels and numerals in the actual render.
 - **One display + one body** — don't use three or four fonts. Two is enough; one (with weight
   variation) works for minimalist styles.
 - **License check** — confirm the font's license covers your use (web embedding, app bundling).
