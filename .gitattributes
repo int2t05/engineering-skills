@@ -5,7 +5,7 @@
 # Shell scripts and hook scripts must stay LF (executed by bash).
 *.sh text eol=lf
 hooks/session-start text eol=lf
-hooks/run-hook.cmd text eol=crlf
+hooks/run-hook.cmd text eol=lf
 
 # JSON/markdown are text; let git normalize.
 *.json text eol=lf

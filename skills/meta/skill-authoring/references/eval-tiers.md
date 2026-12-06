@@ -17,7 +17,7 @@ anthropics skill-creator eval pattern).
 What `scripts/validate-skills.sh` already checks:
 
 - Frontmatter: `name` + `description` (+ optional `disable-model-invocation`); no disallowed fields.
-- `description` contains `Triggers on` / `触发`. (The ≤1024-char limit is documented in `skill-anatomy.md` but not yet enforced by the validator — tracked as TODO A2.)
+- `description` contains `Triggers on` / `触发` and stays within the 1024-char host limit.
 - Four sections present: When to use (with `Not for`), Steps, Verify, References.
 - `engineering-principles.md` linked; PM skills link `product-principles.md`; UIUX skills link `design-principles.md`.
 - `agents/openai.yaml` exists with required fields (`interface`, `display_name`, `short_description`) and invocation-sync (`disable-model-invocation` / `allow_implicit_invocation`). Full regeneration sync via `gen-agents-yaml.py` is a separate CI step in `validate.yml`.
@@ -82,17 +82,17 @@ eval. This is the real test; a skill untested at Tier 3 is a hypothesis, not a s
 
 ## Tier 3 Implementation — the behavioral eval harness
 
-> **Status: experimental / not-yet-proven.** The harness runs and persists artifacts (transcripts,
-> grading.json, workspace snapshots), but formal RED-GREEN runs on GLM-5.2 have not yet
-> achieved discrimination — a strong model passes the current cases without the skill loaded.
-> The tuning roadmap (pressure cases, analyzer pass, multi-run variance, dual-gate grading)
-> lives in `docs/TODO.md` (section A5). There is no CI workflow; evals run locally on demand.
+> **Status: experimental / on-demand.** The harness runs and persists artifacts (transcripts,
+> grading.json, workspace snapshots), and compares with-skill against baseline runs. Task
+> correctness and incremental value are recorded separately; see `docs/TODO.md` for open
+> behavioral evaluation work. There is no CI workflow; evals run locally on demand.
 
-The harness lives in `evals/` and runs via `scripts/run-eval.sh`. It implements the
-**RED-GREEN pattern**: every case runs twice (with-skill and without-skill/baseline) to
-prove the skill changes behavior, not just that the agent can do the task. If the
-baseline also passes, the case is flagged "non-discriminating" (the task doesn't
-exercise the skill's value) — not a failure, but a signal to harden the case.
+The harness lives in `evals/` and runs via `python scripts/run-eval.py` (with `scripts/run-eval.sh`
+as a thin wrapper). It implements the **RED-GREEN pattern**: every case runs twice (with-skill and
+without-skill/baseline) to prove the skill changes behavior, not just that the agent can do the
+task. If the baseline also passes, the case is flagged "non-discriminating" (the task doesn't
+exercise the skill's value) — not a failure, but a signal to inspect whether the case tests the
+skill's distinct boundary.
 
 ### Directory structure
 
@@ -120,10 +120,10 @@ or `grader.expectations` for flat llm-judge. See `evals/README.md` for the full 
 ### Running evals
 
 ```bash
-bash scripts/run-eval.sh                      # all pilot skills
-bash scripts/run-eval.sh --skill tdd          # one skill
-bash scripts/run-eval.sh --case tdd-001 --runs 3   # one case, 3 runs (statistical confidence)
-bash scripts/run-eval.sh --no-baseline        # faster, but can't prove the skill changes behavior
+python scripts/run-eval.py --backend claude --skill tdd --runs 1
+python scripts/run-eval.py --backend codex --case tdd-001 --runs 1
+python scripts/run-eval.py --backend claude --case spec-neg-001 --runs 1
+python scripts/run-eval.py --backend claude --skill tdd --no-baseline   # correctness only
 ```
 
 Exit code = number of failed cases (matches `validate-skills.sh`). A case passes when its

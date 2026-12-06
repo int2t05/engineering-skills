@@ -1,6 +1,6 @@
-# Block Dangerous Git — Hook Setup
+# Block Dangerous Git — Hook Setup (Claude Code)
 
-The `settings.json` wiring for the `block-dangerous-git.sh` PreToolUse hook. The hook
+Optional Claude Code `settings.json` wiring for the `block-dangerous-git.sh` PreToolUse hook. The hook
 script itself is at [block-dangerous-git.sh](block-dangerous-git.sh).
 
 ## Project (`.claude/settings.json`)
@@ -49,6 +49,6 @@ array — don't overwrite other settings.
 ## Verify
 
 ```bash
-echo '{"tool_input":{"command":"git push origin main"}}' | <path-to-script>
+echo '{"tool_input":{"command":"git push --force origin main"}}' | <path-to-script>
 # expect: exit code 2, BLOCKED message on stderr
 ```

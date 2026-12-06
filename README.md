@@ -77,6 +77,7 @@ See [evaluation guidance](evals/README.md). Report a reproducible problem via [G
 - `references/`: shared engineering, product, design and human-audit guidance.
 - `scripts/` and `test/`: validation, installation and real filesystem checks.
 - `.claude-plugin/` and `hooks/`: Claude Code integration.
+- `.codex-plugin/` and `.agents/`: Codex plugin manifest, marketplace catalog and invocation/install guidance.
 - `docs/`: task prompts, output guidance and project coordination.
 
 ## Sources

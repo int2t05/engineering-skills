@@ -1,9 +1,8 @@
 # Market Frameworks
 
 Depth reference for the `research` skill, **market** mode. Structured frameworks for sizing a market, analyzing
-competition, and positioning — the analysis layer that turns raw research into decisions. Complements
-the skill's four research modes (investor/competitive/market-sizing/technology), which define *how* to
-gather; this defines *how to structure the analysis*.
+competition, and positioning — optional analysis lenses paired with [market-mode.md](market-mode.md) to turn
+retrieved evidence into explicit assumptions and trade-offs.
 
 ## Contents
 

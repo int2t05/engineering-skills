@@ -1,6 +1,6 @@
 # Market Research
 
-Understand real user problems, alternatives and purchase behavior. Use [report-spine.md](report-spine.md) for presentation.
+Understand real user problems, alternatives and purchase behavior. Use [report-spine.md](report-spine.md) for presentation and [market-frameworks.md](market-frameworks.md) for optional sizing and competitive analysis frameworks.
 
 ## Select the question
 

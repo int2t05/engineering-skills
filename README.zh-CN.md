@@ -75,6 +75,7 @@ CI 检查结构、目录、产物声明、适配器漂移与真实安装。模�
 - `references/`：共享工程、产品、设计与人工审计规则。
 - `scripts/`、`test/`：验证、安装和真实文件系统检查。
 - `.claude-plugin/`、`hooks/`：Claude Code 集成。
+- `.codex-plugin/`、`.agents/`：Codex 原生插件清单、市场目录及安装/调用说明。
 - `docs/`：任务提示词、产物说明与项目协调文档。
 
 ## 参考来源

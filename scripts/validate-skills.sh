@@ -253,6 +253,44 @@ PYEOF
 fi
 
 # --- Reference ToC + SKILL.md length checks (WARN, non-blocking) ---
+# Also enforce: (1) no orphan reference .md files in a skill; (2) **Output:** <-> human-audit.md sync.
+if command -v python >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1; then
+  PY=$(command -v python || command -v python3)
+  integrity_errors=$("$PY" - <<'PYEOF'
+import glob, os, re, sys
+errs = []
+for skill_md in sorted(glob.glob('skills/*/*/SKILL.md')):
+    skill_md = skill_md.replace('\\', '/')
+    skill_dir = os.path.dirname(skill_md)
+    text = open(skill_md, encoding='utf-8').read()
+    # Output <-> human-audit.md bidirectional consistency (non-meta skills)
+    if not skill_md.startswith('skills/meta/'):
+        has_output = bool(re.search(r'\*\*Output:\*\*', text))
+        has_audit = 'human-audit.md' in text
+        if has_output and not has_audit:
+            errs.append(f"{skill_md} declares **Output:** but does not link human-audit.md")
+        if has_audit and not has_output:
+            errs.append(f"{skill_md} links human-audit.md without declaring **Output:**")
+    # Orphan reference .md check: every references/**/*.md must be mentioned in SKILL.md or another ref
+    ref_dir = os.path.join(skill_dir, 'references')
+    if os.path.isdir(ref_dir):
+        ref_mds = sorted(glob.glob(os.path.join(ref_dir, '**', '*.md'), recursive=True))
+        ref_texts = {f: open(f, encoding='utf-8').read() for f in ref_mds}
+        for f in ref_mds:
+            rel = os.path.relpath(f, skill_dir).replace('\\', '/')
+            name = os.path.basename(f)
+            in_skill = (rel in text) or (name in text)
+            in_sibling = any((rel in t or name in t) for other, t in ref_texts.items() if other != f)
+            if not in_skill and not in_sibling:
+                errs.append(f"{skill_dir}/{rel} is not linked by SKILL.md or any sibling reference")
+for e in errs:
+    print("FAIL: " + e)
+sys.exit(1 if errs else 0)
+PYEOF
+) || { printf '%s\n' "$integrity_errors"; errors=$((errors+1)); }
+fi
+
+# --- Reference ToC + SKILL.md length checks (WARN, non-blocking) ---
 # Convention per references/skill-anatomy.md: references >100 lines need ## Contents;
 # SKILL.md target 15-150 lines. Warn-only to flag drift without blocking CI.
 if command -v python >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1; then

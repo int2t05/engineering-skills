@@ -48,6 +48,7 @@ class InstallationTests(unittest.TestCase):
             expected = {Path(item).name for item in manifest['skills']}
             self.assertEqual({p.parent.name for p in destination.glob('*/SKILL.md')}, expected)
             self.assertEqual(len(list(destination.rglob('SKILL.md'))), len(expected))
+            self.assertTrue((destination / 'architecture/_pack/references/mermaid/class-diagrams.md').is_file())
             for adapter in destination.glob('*/agents/openai.yaml'):
                 line = next(value for value in adapter.read_text(encoding='utf-8').splitlines() if value.strip().startswith('short_description:'))
                 description = json.loads(line.split(':', 1)[1].strip())
@@ -139,6 +140,12 @@ class InstallationTests(unittest.TestCase):
         self.assertIn('48 skills', context)
         self.assertIn('confirm document paths', context)
         self.assertNotIn('EXTREMELY_IMPORTANT', context)
+        # Polyglot run-hook.cmd must stay LF so Unix shells do not choke on CR in heredoc/exec.
+        self.assertNotIn(b'\r\n', (ROOT / 'hooks/run-hook.cmd').read_bytes())
+        wrapper_cmd = ['cmd', '/c', r'hooks\run-hook.cmd', 'session-start'] if os.name == 'nt' else [bash, 'hooks/run-hook.cmd', 'session-start']
+        wrapper = subprocess.run(wrapper_cmd, cwd=ROOT, env=environment, capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(wrapper.returncode, 0, wrapper.stderr)
+        self.assertIn('48 skills', json.loads(wrapper.stdout)['hookSpecificOutput']['additionalContext'])
 
 
 if __name__ == '__main__':

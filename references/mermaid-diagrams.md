@@ -108,13 +108,13 @@ erDiagram
 ## Detailed References
 
 For in-depth guidance on specific diagram types, see `mermaid/`:
-- `mermaid/class-diagrams.md` — relationships, multiplicity, methods/properties.
-- `mermaid/sequence-diagrams.md` — actors, messages, activations, loops, alt/opt/par.
-- `mermaid/flowcharts.md` — node shapes, connections, subgraphs, styling.
-- `mermaid/erd-diagrams.md` — entities, cardinality, keys, attributes.
-- `mermaid/c4-diagrams.md` — context, container, component, boundaries.
-- `mermaid/architecture-diagrams.md` — cloud services, infrastructure, CI/CD.
-- `mermaid/advanced-features.md` — themes, styling, configuration, layout.
+- [mermaid/class-diagrams.md](mermaid/class-diagrams.md) — relationships, multiplicity, methods/properties.
+- [mermaid/sequence-diagrams.md](mermaid/sequence-diagrams.md) — actors, messages, activations, loops, alt/opt/par.
+- [mermaid/flowcharts.md](mermaid/flowcharts.md) — node shapes, connections, subgraphs, styling.
+- [mermaid/erd-diagrams.md](mermaid/erd-diagrams.md) — entities, cardinality, keys, attributes.
+- [mermaid/c4-diagrams.md](mermaid/c4-diagrams.md) — context, container, component, boundaries.
+- [mermaid/architecture-diagrams.md](mermaid/architecture-diagrams.md) — cloud services, infrastructure, CI/CD.
+- [mermaid/advanced-features.md](mermaid/advanced-features.md) — themes, styling, configuration, layout.
 
 ## Best Practices
 1. **Start simple** — core entities first, add detail incrementally.

@@ -35,8 +35,7 @@ When a task arrives, identify the phase and reach for the matching skill. If uns
 | product | `brainstorm` | underspecified ask, "refine this idea", "头脑风暴" (*user-typed*) |
 | product | `spec` | new project/feature/change, "write spec", "create prd", "写需求文档", refactor/update a PRD for readability, "精简 PRD", "重构 PRD", "更新 PRD", "要做什么", "需求是什么" |
 | product | `oss-strategy` | OSS business model, COSS, "开源策略", "开源商业模式" |
-| research | `research` | deep web research, cited report, "深度检索", "调研报告" |
-| research | `research` | "deep research", "市场调研", "竞品分析", "技术选型", "选哪个" (general/market/tech-selection modes) |
+| research | `research` | deep web research, cited report, "deep research", "深度检索", "调研报告", "市场调研", "竞品分析", "技术选型", "选哪个" (general/market/tech-selection modes) |
 | design | `architecture` | system design, "架构设计", "系统设计", ADR, evidence-based tech decisions, design audit, "这个技术方案怎么审计" |
 | design | `domain-modeling` | domain model, ubiquitous language, "领域模型", CONTEXT.md |
 | design | `api-design` | REST/GraphQL contracts, "接口设计", "API 契约" |

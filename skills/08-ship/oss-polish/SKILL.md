@@ -34,4 +34,5 @@ description: Improve repository presentation, contribution paths and applicable 
 - [engineering-principles.md](../../../references/engineering-principles.md) — shared decision boundaries, scope and verification.
 - [human-audit.md](../../../references/human-audit.md) — document consent, readability and human review.
 - [references/badges.md](references/badges.md) — shields.io templates by category (languages, hosting, license, status, custom).
-- [references/scripts/](references/scripts/) — `collect-site-metrics.py` (README metrics), `validate-readme.py` (README linter, scores 0–100), `github_fetcher.py` + `readme_fetcher.py` + `config.py` (trending-repo research via GitHub API).
+- [references/scripts/validate-readme.py](references/scripts/validate-readme.py) — optional local README linter (standard library only).
+- [references/scripts/github_fetcher.py](references/scripts/github_fetcher.py), [references/scripts/readme_fetcher.py](references/scripts/readme_fetcher.py), [references/scripts/config.py](references/scripts/config.py) — optional comparable-repo research helpers (require Python `requests` and GitHub API access).
