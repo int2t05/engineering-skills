@@ -120,3 +120,4 @@ commands (Claude Code plugin, Codex, and other agents).
   `references/product-principles.md`; UIUX skills also link `references/design-principles.md`.
 - Doc-producing skills declare `**Output:**` (see `references/skill-anatomy.md`). Artifact paths are suggestions until confirmed. PRD/TECH/PLAN normally have one owner; separate release detail only when independently maintained scopes justify it. Human review uses `references/human-audit.md`.
 - Validate: `bash scripts/validate-skills.sh`; installation: `python -m unittest discover -s test -v`.
+- Release (only after user confirmation): sync version in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, push `main`, create & push annotated tag `vX.Y.Z`, and publish the matching GitHub Release.

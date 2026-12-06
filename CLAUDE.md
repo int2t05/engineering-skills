@@ -18,4 +18,9 @@ bash scripts/validate-skills.sh
 python -m unittest discover -s test -v
 ```
 
-Model evaluation is separate and on demand; do not claim behavioral quality from static checks. Do not publish without user authorization.
+Model evaluation is separate and on demand; do not claim behavioral quality from static checks.
+
+## Release
+
+- Do not commit, push, tag or publish without user authorization.
+- When releasing a new version: keep `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` versions in sync, push `main`, create an annotated tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "Release X.Y.Z"`), push the tag, and publish the matching GitHub Release (`gh release create vX.Y.Z`).
